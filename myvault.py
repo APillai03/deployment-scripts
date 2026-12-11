@@ -1,4 +1,3 @@
-
 import subprocess
 import os
 import sys
@@ -9,6 +8,9 @@ SCRIPT = "/home/start-myvault.sh"
 print("================================")
 print(" Starting MyVault Deployment")
 print("================================")
+
+print("Current working directory:", os.getcwd())
+
 
 if not os.path.exists(SCRIPT):
     print("ERROR: Startup script not found")
