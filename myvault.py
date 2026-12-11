@@ -18,7 +18,7 @@ if not os.path.exists(SCRIPT):
 
 # Launch the startup script
 process = subprocess.Popen(
-    ["bash", SCRIPT],
+    ["/bin/sh", SCRIPT],
     stdout=sys.stdout,
     stderr=sys.stderr,
     start_new_session=True
