@@ -18,7 +18,7 @@ else
 fi
 
 # 2. Load environment
-cd ../home/MyVault || exit 1
+cd ../../home/MyVault || exit 1
 
 set -a
 . ./.env
@@ -29,15 +29,15 @@ echo "Environment loaded"
 # 3. Start frontend
 echo "Starting Next.js frontend..."
 
-cd ../home/MyVault/frontend || exit 1
+cd ../../home/MyVault/frontend || exit 1
 
-npm run start > ../home/MyVault/frontend.log 2>&1 &
+npm run start > ../../home/MyVault/frontend.log 2>&1 &
 FRONTEND_PID=$!
 
 # 4. Start backend
 echo "Starting Spring Boot backend..."
 
-cd ../home/MyVault/backend || exit 1
+cd ../../home/MyVault/backend || exit 1
 
 JAR_FILE=$(find target -maxdepth 1 -name '*.jar' ! -name '*.original' | head -n 1)
 
@@ -46,7 +46,7 @@ if [ -z "$JAR_FILE" ]; then
     exit 1
 fi
 
-java -jar "$JAR_FILE" > ../home/MyVault/backend.log 2>&1 &
+java -jar "$JAR_FILE" > ../../home/MyVault/backend.log 2>&1 &
 BACKEND_PID=$!
 
 echo "================================"
