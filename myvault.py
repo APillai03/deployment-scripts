@@ -3,7 +3,7 @@ import os
 import sys
 import time
 
-SCRIPT = "/scripts/start-myvault.sh"
+SCRIPT = "./scripts/start-myvault.sh"
 
 print("================================")
 print(" Starting MyVault Deployment")
